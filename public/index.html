@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Global Trust Bank</h1>
+            <p>Secure & Modern Banking</p>
+            <button id="btnInterest" class="btn btn-small">Apply 5% Interest Yield</button>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-target="view">Accounts</button>
+            <button class="tab" data-target="create">Create Account</button>
+            <button class="tab" data-target="deposit">Deposit</button>
+            <button class="tab" data-target="withdraw">Withdraw</button>
+            <button class="tab" data-target="transfer">Transfer</button>
+            <button class="tab" data-target="close">Close Account</button>
+            <button class="tab" data-target="history">History</button>
+        </nav>
+
+        <div class="content">
+            <!-- View Accounts -->
+            <section id="view" class="tab-content active">
+                <h2>All Accounts</h2>
+                <div class="table-container">
+                    <table id="accountsTable">
+                        <thead>
+                            <tr>
+                                <th>Account #</th>
+                                <th>Name</th>
+                                <th>Balance ($)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Create Account -->
+            <section id="create" class="tab-content">
+                <h2>Open New Account</h2>
+                <form id="createForm">
+                    <div class="form-group">
+                        <label for="c_accNo">Account Number</label>
+                        <input type="number" id="c_accNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c_name">Full Name</label>
+                        <input type="text" id="c_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="c_balance">Initial Balance ($)</label>
+                        <input type="number" step="0.01" id="c_balance" required>
+                    </div>
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+            </section>
+
+            <!-- Deposit -->
+            <section id="deposit" class="tab-content">
+                <h2>Deposit Funds</h2>
+                <form id="depositForm">
+                    <div class="form-group">
+                        <label for="d_accNo">Account Number</label>
+                        <input type="number" id="d_accNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="d_amount">Amount ($)</label>
+                        <input type="number" step="0.01" id="d_amount" required>
+                    </div>
+                    <button type="submit" class="btn">Deposit</button>
+                </form>
+            </section>
+
+            <!-- Withdraw -->
+            <section id="withdraw" class="tab-content">
+                <h2>Withdraw Funds</h2>
+                <form id="withdrawForm">
+                    <div class="form-group">
+                        <label for="w_accNo">Account Number</label>
+                        <input type="number" id="w_accNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="w_amount">Amount ($)</label>
+                        <input type="number" step="0.01" id="w_amount" required>
+                    </div>
+                    <button type="submit" class="btn">Withdraw</button>
+                </form>
+            </section>
+
+            <!-- Transfer -->
+            <section id="transfer" class="tab-content">
+                <h2>Transfer Funds</h2>
+                <form id="transferForm">
+                    <div class="form-group">
+                        <label for="t_fromAcc">Sender Account Number</label>
+                        <input type="number" id="t_fromAcc" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="t_toAcc">Receiver Account Number</label>
+                        <input type="number" id="t_toAcc" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="t_amount">Amount ($)</label>
+                        <input type="number" step="0.01" id="t_amount" required>
+                    </div>
+                    <button type="submit" class="btn">Transfer</button>
+                </form>
+            </section>
+
+            <!-- Close Account -->
+            <section id="close" class="tab-content">
+                <h2>Close Account</h2>
+                <form id="closeForm">
+                    <div class="form-group">
+                        <label for="del_accNo">Account Number to Close</label>
+                        <input type="number" id="del_accNo" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger">Delete Account</button>
+                </form>
+            </section>
+
+            <!-- Transaction History -->
+            <section id="history" class="tab-content">
+                <h2>Recent Transactions</h2>
+                <div class="table-container">
+                    <ul id="historyList" class="history-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

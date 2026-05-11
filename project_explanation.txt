@@ -1,0 +1,55 @@
+# Bank Management System - Project Overview
+
+This project is a comprehensive Bank Management System that features both a command-line interface (CLI) written in C++ and a full-stack web application using Node.js/Express for the backend and HTML/CSS/JS for the frontend. Both interfaces share the same file-based database for persistence.
+
+Below is a detailed explanation of each file in the project.
+
+## 1. Core Application Files
+
+### `main.cpp`
+This file contains the C++ implementation of the bank management system. It acts as a standalone CLI application.
+- **Functionality:** Provides a menu-driven interface in the console allowing users to Create Account, View Accounts, Deposit, Withdraw, Transfer Funds, Apply Interest Yield, and Delete Account.
+- **Data Handling:** It reads and writes directly to `accounts.txt` for account information and `transactions.txt` for logging transactions. 
+- **Structure:** Uses a `Bank` class to manage a collection of `Account` structures. Methods like `loadAccounts()`, `saveAccounts()`, `applyInterest()`, etc., encapsulate the business logic.
+
+### `server.js`
+This file is the backend server for the web interface, built using Node.js and the Express framework.
+- **Functionality:** It provides a RESTful API (`/api/accounts`, `/api/accounts/deposit`, etc.) that the frontend web application communicates with. 
+- **Data Handling:** Similar to `main.cpp`, it interacts with `accounts.txt` and `transactions.txt` to read, write, and log banking data. It essentially provides the same capabilities as the C++ CLI but exposes them over HTTP.
+- **Static File Serving:** It serves the static frontend files located in the `public` directory.
+
+## 2. Frontend Files (Web Interface)
+
+Located in the `public/` directory, these files make up the user interface of the web application.
+
+### `public/index.html`
+This is the main HTML document for the web interface.
+- **Functionality:** Defines the structure of the "Global Trust Bank" application. It uses a tabbed layout to navigate between different banking functionalities (View Accounts, Create Account, Deposit, Withdraw, Transfer, Close Account, History).
+- **Structure:** Contains forms for each action and a table/list structure to display accounts and transaction history. It includes links to the stylesheet (`style.css`) and script (`script.js`).
+
+### `public/script.js`
+This file contains the client-side JavaScript logic.
+- **Functionality:** It handles user interactions, such as switching between tabs, submitting forms, and displaying toast notifications.
+- **API Communication:** It uses the `fetch` API to make asynchronous HTTP requests to the `server.js` backend endpoints. For instance, when a user submits the deposit form, this script sends a POST request to `/api/accounts/deposit` and updates the UI based on the response.
+- **Dynamic Updates:** It dynamically updates the DOM, like populating the accounts table or the transaction history list based on data fetched from the server.
+
+### `public/style.css`
+This file is responsible for the visual presentation and styling of the web application.
+- **Functionality:** It defines the layout, colors, typography, and animations for `index.html`. It ensures the application has a modern, responsive, and user-friendly design. (Note: though not explicitly detailed in the readout, it is linked in the HTML to style elements like buttons, tabs, forms, and background shapes).
+
+## 3. Database & Storage Files
+
+These files act as a simple, file-based database shared by both the C++ CLI and the Node.js web server.
+
+### `accounts.txt`
+- **Functionality:** Stores the current state of all bank accounts.
+- **Format:** Each line typically represents one account, storing the account number, account holder's name, and the current balance, separated by spaces.
+
+### `transactions.txt`
+- **Functionality:** Acts as an audit log or ledger for all actions performed within the system.
+- **Format:** Records the timestamp, type of transaction (e.g., CREATE, DEPOSIT, TRANSFER, INTEREST), involved account numbers, transaction amount, and a brief description.
+
+## 4. Configuration Files
+
+### `package.json` & `package-lock.json`
+- **Functionality:** These are Node.js configuration files. `package.json` lists the project metadata and the dependencies (like `express`, `cors`, `body-parser`) required to run `server.js`. `package-lock.json` locks down the exact versions of those dependencies to ensure consistent installations across different environments.
